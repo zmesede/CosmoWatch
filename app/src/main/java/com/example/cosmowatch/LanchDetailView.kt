@@ -1,4 +1,6 @@
 package com.example.cosmowatch
 
-class LanchDetailView {
+import androidx.lifecycle.AndroidViewModel
+
+fun LanchDetailView(viewModel : AndroidViewModel = viewModel) {
 }
