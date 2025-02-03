@@ -1,1 +1,3 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/Bj5m-K-t)
+Nom de l'application : Cosmo Watch
+Description : Application orienté vers le suivis des lancers spaciaux dans le monde. Affichages de l'actualité concernant les agences spatiales ainsi que les programmes spaciaux en cours ou à venir.
+Fonctionnalité : filtrer les lancements par agences, afficher les prochains lancements, afficher les détails du lancement. Carte interactives des agences dans le monde. Afficher les actualités par agences.
