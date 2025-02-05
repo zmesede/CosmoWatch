@@ -20,7 +20,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun SettingsView() {
+fun SettingsScreen() {
     val context = LocalContext.current
     var isDarkMode by remember {
         mutableStateOf(

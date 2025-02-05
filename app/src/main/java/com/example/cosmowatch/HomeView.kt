@@ -28,11 +28,11 @@ fun HomeScreen(navController: NavController) {
 
     val news = remember {
         listOf(
-            News(1, "Succès du premier vol habité de Starship", "2025-02-01"),
-            News(2, "La Chine annonce une mission vers Mars", "2025-01-30"),
-            News(3, "Découverte d'eau sur Europe", "2025-01-28"),
-            News(4, "SpaceX bat un nouveau record", "2025-01-25"),
-            News(5, "L'ESA sélectionne ses nouveaux astronautes", "2025-01-22")
+            News(1, "Succès du premier vol habité de Starship", "2025-02-01","content","source","imageUrl"),
+            News(2, "La Chine annonce une mission vers Mars", "2025-01-30","content","source","imageUrl"),
+            News(3, "Découverte d'eau sur Europe", "2025-01-28","content","source","ImageUrl"),
+            News(4, "SpaceX bat un nouveau record", "2025-01-25","content", "source", "imageUrl"),
+            News(5, "L'ESA sélectionne ses nouveaux astronautes", "2025-01-22", "content", "source", "imageUrl")
         )
     }
 
