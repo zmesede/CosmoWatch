@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.cosmowatch.app-mergeDebugResources-61:/values-ro/values-ro.xml",
+            "outputFile": "com.example.cosmowatch.app-mergeDebugResources-62:/values-ro/values-ro.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Daicr\\.gradle\\caches\\8.10.2\\transforms\\bdf0527d4d9d705d22905be0ba4b8f4e\\transformed\\core-1.15.0\\res\\values-ro\\values-ro.xml",

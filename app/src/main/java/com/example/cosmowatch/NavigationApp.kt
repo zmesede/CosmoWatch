@@ -45,7 +45,7 @@ fun NavigationApp(
                     }
                 )
                 BottomNavigationItem(
-                    icon = { Icon(Icons.Default.Launch, "Launches") },
+                    icon = { Icon(Icons.Default.RocketLaunch, "Launches") },
                     label = { Text("Lancements") },
                     selected = pagerState.currentPage == 1,
                     onClick = {
@@ -86,7 +86,7 @@ fun NavigationApp(
                 0 -> HomeScreen(navController)
                 1 -> LaunchesScreen(navController)
                 2 -> NewsScreen(navController)
-                3 -> SettingsScreen(isDarkMode = isDarkTheme, onThemeToggle = onThemeUpdated)
+                3 -> SettingsScreen(isDarkTheme = isDarkTheme, onThemeToggle = onThemeUpdated)
             }
         }
     }

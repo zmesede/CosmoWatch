@@ -66,5 +66,7 @@ dependencies {
     implementation ("com.google.accompanist:accompanist-pager-indicators:0.32.0")
     implementation ("io.coil-kt:coil-compose:2.5.0")
     implementation("androidx.compose.material:material-icons-extended:1.5.4")
+    implementation("androidx.compose.foundation:foundation:1.5.4") // Version la plus récente
+
 
 }
