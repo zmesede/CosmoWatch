@@ -69,12 +69,12 @@ fun NewsDetailScreen(
         ) {
             Text(
                 text = news.date,
-                style = MaterialTheme.typography.headlineMedium,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
             )
             Text(
                 text = "Source: ${news.source}",
-                style = MaterialTheme.typography.headlineMedium,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
             )
         }
@@ -93,7 +93,7 @@ fun NewsDetailScreen(
 
         Text(
             text = news.content,
-            style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.bodySmall,
             lineHeight = 24.sp
         )
     }

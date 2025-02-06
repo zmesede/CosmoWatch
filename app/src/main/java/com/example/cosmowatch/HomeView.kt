@@ -12,7 +12,7 @@ import androidx.navigation.NavController
 import com.example.cosmowatch.Launch
 import com.example.cosmowatch.LaunchCard
 import com.example.cosmowatch.News
-import com.example.cosmowatch.NewsCard
+
 
 @Composable
 fun HomeScreen(navController: NavController) {
