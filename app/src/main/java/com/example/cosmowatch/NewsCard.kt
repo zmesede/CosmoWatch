@@ -20,6 +20,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
 
 @Composable
 fun NewsCard(
@@ -49,7 +50,7 @@ fun NewsCard(
             Column {
                 Text(
                     text = news.title,
-                    style = MaterialTheme.typography.h6,
+                    style = MaterialTheme.typography.headlineMedium,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -62,14 +63,12 @@ fun NewsCard(
                 ) {
                     Text(
                         text = news.date,
-                        style = MaterialTheme.typography.body2,
-
+                        style = MaterialTheme.typography.headlineMedium
                     )
 
                     Text(
                         text = news.source,
-                        style = MaterialTheme.typography.body2,
-                    )
+                        style = MaterialTheme.typography.headlineMedium                    )
                 }
             }
         }

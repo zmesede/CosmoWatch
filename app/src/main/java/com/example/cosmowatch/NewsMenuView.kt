@@ -5,10 +5,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items // Assure-toi d'avoir cet import
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.BlendMode.Companion.Screen
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 
@@ -67,7 +67,7 @@ fun NewsScreen(navController: NavController) {
         items(news, key = { it.id }) { newsItem ->
             NewsCard(
                 news = newsItem,
-                onClick = { navController.navigate(Screen.NewsDetailView.createRoute(newsItem.id)) }
+                onClick = { navController.navigate("newsDetail/${newsItem.id}") }
             )
             Spacer(modifier = Modifier.height(8.dp))
         }

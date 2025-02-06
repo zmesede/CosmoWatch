@@ -78,7 +78,6 @@ fun NavigationApp(
         }
     ) { paddingValues ->
         HorizontalPager(
-            pageCount = 4,
             state = pagerState,
             modifier = Modifier.padding(paddingValues)
         ) { page ->

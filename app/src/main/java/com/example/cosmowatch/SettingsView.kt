@@ -20,9 +20,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun SettingsScreen() {
+fun SettingsScreen(isDarkTheme: Boolean, onThemeToggle: (Boolean) -> Unit) {
     val context = LocalContext.current
-    var isDarkMode by remember {
+    var isDarkTheme by remember {
         mutableStateOf(
             AppCompatDelegate.getDefaultNightMode() == AppCompatDelegate.MODE_NIGHT_YES
         )
@@ -45,9 +45,9 @@ fun SettingsScreen() {
                 style = MaterialTheme.typography.headlineMedium
             )
             Switch(
-                checked = isDarkMode,
+                checked = isDarkTheme,
                 onCheckedChange = { checked ->
-                    isDarkMode = checked
+                    isDarkTheme = checked
                     AppCompatDelegate.setDefaultNightMode(
                         if (checked) AppCompatDelegate.MODE_NIGHT_YES
                         else AppCompatDelegate.MODE_NIGHT_NO
