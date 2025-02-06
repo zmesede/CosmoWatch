@@ -36,7 +36,7 @@ fun NavigationApp(
             BottomNavigation {
                 BottomNavigationItem(
                     icon = { Icon(Icons.Default.Home, "Home") },
-                    label = { Text("Accueil") },
+                    label = { Text("Home") },
                     selected = pagerState.currentPage == 0,
                     onClick = {
                         scope.launch {
@@ -46,7 +46,7 @@ fun NavigationApp(
                 )
                 BottomNavigationItem(
                     icon = { Icon(Icons.Default.RocketLaunch, "Launches") },
-                    label = { Text("Lancements") },
+                    label = { Text("Launch") },
                     selected = pagerState.currentPage == 1,
                     onClick = {
                         scope.launch {
@@ -56,7 +56,7 @@ fun NavigationApp(
                 )
                 BottomNavigationItem(
                     icon = { Icon(Icons.Default.AutoStories, "News") },
-                    label = { Text("Actualités") },
+                    label = { Text("News") },
                     selected = pagerState.currentPage == 2,
                     onClick = {
                         scope.launch {
@@ -66,7 +66,7 @@ fun NavigationApp(
                 )
                 BottomNavigationItem(
                     icon = { Icon(Icons.Default.Settings, "Settings") },
-                    label = { Text("Options") },
+                    label = { Text("Settings") },
                     selected = pagerState.currentPage == 3,
                     onClick = {
                         scope.launch {
