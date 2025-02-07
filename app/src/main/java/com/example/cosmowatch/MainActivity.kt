@@ -1,13 +1,9 @@
 package com.example.cosmowatch
 
-import android.os.Build
 import androidx.activity.compose.setContent
 import com.example.cosmowatch.ui.theme.CosmoWatchTheme
-
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -27,12 +23,12 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         // Keep splash screen visible during loading
-        splashScreen.setKeepOnScreenCondition { isLoading }
+        //splashScreen.setKeepOnScreenCondition { isLoading }
 
         // Simulate initial app loading
         lifecycleScope.launch {
             // Simulated loading task (replace with actual app initialization)
-            delay(2000) // 2 seconds splash screen
+            delay(1000) // 2 seconds splash screen
             isLoading = false
         }
 
