@@ -67,6 +67,7 @@ dependencies {
     implementation ("io.coil-kt:coil-compose:2.5.0")
     implementation("androidx.compose.material:material-icons-extended:1.5.4")
     implementation("androidx.compose.foundation:foundation:1.5.4") // Version la plus récente
-
+    implementation("com.github.Fredbellano:android-network-library:1.0.2")
+    implementation("io.ktor:ktor-client-android:3.0.3")
 
 }
