@@ -20,7 +20,8 @@ import com.example.cosmowatch.Launch
 import com.example.cosmowatch.LaunchCard
 
 @Composable
-fun LaunchesScreen(navController: NavController) {
+fun LaunchesScreen(
+    navController: NavController) {
     var searchQuery by remember { mutableStateOf("") }
     var launches by remember {
         mutableStateOf(
@@ -55,7 +56,7 @@ fun LaunchesScreen(navController: NavController) {
             items(launches) { launch ->
                 LaunchCard(
                     launch = launch,
-                    onClick = { navController.navigate("launch_detail/${launch.id}") }
+                    onClick = { navController.navigate("launchDetail/${launch.id}") }
                 )
             }
         }

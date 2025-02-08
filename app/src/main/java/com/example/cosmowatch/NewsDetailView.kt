@@ -23,13 +23,13 @@ import androidx.navigation.NavController
 import coil.compose.AsyncImage
 
 @Composable
-fun NewsDetailScreen(
+fun NewsDetailView(
     newsId: Int,
     navController: NavController
 ) {
     val news = remember {
         News(
-            id = newsId,
+            id = 1,
             title = "Succès du premier vol habité de Starship",
             date = "2025-02-01",
             content = """
