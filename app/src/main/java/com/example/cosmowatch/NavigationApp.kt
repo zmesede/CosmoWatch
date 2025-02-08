@@ -19,6 +19,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
 import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.launch
 
@@ -33,7 +36,7 @@ fun NavigationApp(
 
     Scaffold(
         bottomBar = {
-            BottomNavigation {
+            BottomNavigation (backgroundColor = Color(ContextCompat.getColor(LocalContext.current, R.color.navbackgroung))){
                 BottomNavigationItem(
                     icon = { Icon(Icons.Default.Home, "Home") },
                     label = { Text("Home") },

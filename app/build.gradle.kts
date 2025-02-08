@@ -62,12 +62,15 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
-    implementation ("com.google.accompanist:accompanist-pager:0.32.0")
-    implementation ("com.google.accompanist:accompanist-pager-indicators:0.32.0")
-    implementation ("io.coil-kt:coil-compose:2.5.0")
-    implementation("androidx.compose.material:material-icons-extended:1.5.4")
-    implementation("androidx.compose.foundation:foundation:1.5.4") // Version la plus récente
-    implementation("com.github.Fredbellano:android-network-library:1.0.2")
-    implementation("io.ktor:ktor-client-android:3.0.3")
-
+    implementation (libs.accompanist.pager)
+    implementation (libs.accompanist.pager.indicators)
+    implementation (libs.coil.compose)
+    implementation(libs.androidx.material.icons.extended)
+    implementation(libs.androidx.foundation)
+    implementation(libs.android.network.library)
+    implementation(libs.ktor.client.android)
+    implementation (libs.material3)
+        implementation ("androidx.compose.material:material:1.4.0") // Dépendance pour Material 2
+        implementation ("androidx.compose.material3:material3:1.2.0") // Dépendance pour Material 3 (si tu veux l'utiliser)
+        implementation ("androidx.appcompat:appcompat:1.6.1") // Pour utiliser le thème MaterialComponents (Light / Dark / NoActionBar)
 }

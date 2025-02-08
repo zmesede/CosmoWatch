@@ -22,13 +22,15 @@ class MainActivity : ComponentActivity() {
 
         super.onCreate(savedInstanceState)
 
+        isDarkTheme = loadThemePreference()
+
         // Keep splash screen visible during loading
-        //splashScreen.setKeepOnScreenCondition { isLoading }
+        splashScreen.setKeepOnScreenCondition { isLoading }
 
         // Simulate initial app loading
         lifecycleScope.launch {
             // Simulated loading task (replace with actual app initialization)
-            delay(1000) // 2 seconds splash screen
+            delay(1000) // 1 seconds splash screen
             isLoading = false
         }
 
@@ -40,8 +42,6 @@ class MainActivity : ComponentActivity() {
                     onThemeUpdated = { newTheme ->
                         // Update theme state
                         isDarkTheme = newTheme
-
-                        // Optional: Persist theme preference
                         saveThemePreference(newTheme)
                     }
                 )
