@@ -1,36 +1,55 @@
 package com.example.cosmowatch
 
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
 
 class LaunchesViewModel : ViewModel() {
     private val _launches = MutableLiveData<List<Launch>>()
     val launches: LiveData<List<Launch>> = _launches
 
+    private val apiService: ApiService = RetrofitInstance.api
+
     init {
-        loadLaunches()
+        loadLaunchesFromApi()
     }
 
-    private fun loadLaunches() {
-        // Placeholder data
-        val launchesList = listOf(
-            Launch(1, "SpaceX Starlink 4-5", "2025-02-10", "SpaceX"),
-            Launch(2, "Ariane 6 Vol inaugural", "2025-02-15", "ESA"),
-            Launch(3, "Atlas V NROL-107", "2025-02-20", "ULA"),
-            Launch(4, "Soyuz MS-25", "2025-02-25", "Roscosmos"),
-            Launch(5, "Falcon Heavy USSF-52", "2025-03-01", "SpaceX")
-        )
-        _launches.value = launchesList
+    private var lastApiCallTime = 0L
+
+    private fun loadLaunchesFromApi() {
+        val currentTime = System.currentTimeMillis()
+        if (currentTime - lastApiCallTime < 3600000) { // 🔹 1 heure d'intervalle
+            Log.d("API_LIMIT", "Trop de requêtes, on attend.")
+            return
+        }
+
+        lastApiCallTime = currentTime
+        viewModelScope.launch {
+            try {
+                val response = apiService.getLaunches()
+                if (response.isSuccessful) {
+                    val data = response.body()
+                    Log.d("API_RESPONSE", "Réponse API : $data") // ✅ Ajoute ce log
+                    _launches.value = data?.results ?: emptyList()
+                } else {
+                    Log.e("API_ERROR", "Erreur API: ${response.errorBody()?.string()}")
+                }
+            } catch (e: Exception) {
+                Log.e("API_ERROR", "Exception: ${e.message}")
+            }
+        }
     }
 
     fun searchLaunches(query: String?) {
         if (query.isNullOrEmpty()) {
-            loadLaunches()
+            loadLaunchesFromApi()
         } else {
             _launches.value = _launches.value?.filter {
                 it.name.contains(query, ignoreCase = true) ||
-                        it.agency.contains(query, ignoreCase = true)
+                        it.launchServiceProvider.name.contains(query, ignoreCase = true)
             }
         }
     }

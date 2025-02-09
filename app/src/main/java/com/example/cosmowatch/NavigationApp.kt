@@ -78,10 +78,13 @@ fun NavigationApp(
             composable("launches") {
                 LaunchesScreen(navController = navController)
             }
+            /*
             composable("launchDetail/{launchId}") { backStackEntry ->
                 val launchId = backStackEntry.arguments?.getString("launchId")?.toInt() ?: 0
                 LaunchDetailView(launchId = launchId, navController = navController)
             }
+
+             */
             composable("newsList") {
                 NewsMenuView(navController = navController)
             }

@@ -21,22 +21,20 @@ fun LaunchCard(launch: Launch, onClick: () -> Unit) {
             .fillMaxWidth()
             .padding(vertical = 4.dp)
             .clickable(onClick = onClick),
-        colors = CardDefaults.cardColors( // Définit les couleurs adaptées au mode sombre
+        colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant,
             contentColor = MaterialTheme.colorScheme.onSurface
         ),
-        elevation = CardDefaults.elevatedCardElevation(4.dp) // Applique une légère ombre
-    ){
-        Column(
-            modifier = Modifier.padding(16.dp)
-        ) {
+        elevation = CardDefaults.elevatedCardElevation(4.dp)
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = launch.name,
                 style = MaterialTheme.typography.headlineMedium
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "${launch.date} - ${launch.agency}",
+                text = "${launch.net} - ${launch.launchServiceProvider.name}",
                 style = MaterialTheme.typography.bodyMedium,
             )
         }

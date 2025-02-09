@@ -55,6 +55,7 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.runtime.livedata)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -73,4 +74,10 @@ dependencies {
         implementation ("androidx.compose.material:material:1.4.0") // Dépendance pour Material 2
         implementation ("androidx.compose.material3:material3:1.2.0") // Dépendance pour Material 3 (si tu veux l'utiliser)
         implementation ("androidx.appcompat:appcompat:1.6.1") // Pour utiliser le thème MaterialComponents (Light / Dark / NoActionBar)
+    implementation ("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation ("com.squareup.retrofit2:converter-gson:2.11.0")
+    implementation ("androidx.compose.ui:ui:1.5.0")
+    implementation ("androidx.compose.material:material:1.5.0")
+    implementation ("androidx.compose.ui:ui-tooling-preview:1.5.0")
+    implementation ("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
 }
