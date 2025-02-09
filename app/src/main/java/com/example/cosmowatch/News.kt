@@ -1,10 +1,16 @@
 package com.example.cosmowatch
 
+import com.google.gson.annotations.SerializedName
+
+data class NewsResponse(
+    val results: List<News>
+)
+
 data class News(
-    val id: Int,
+    val id: String,
     val title: String,
     val date: String,
-    val content: String,
-    val source: String,
-    val imageUrl: String
+    val description: String,
+    val featureImage: String,
+    @SerializedName("news_site") val source: String
 )

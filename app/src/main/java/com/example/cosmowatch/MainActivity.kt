@@ -63,7 +63,7 @@ class MainActivity : ComponentActivity() {
 
     private suspend fun fetchDataFromApi() {
         try {
-            val response = apiService.getLaunches()
+            val response = apiService.getLaunches("2025-02-10","net", 4)
             if (response.isSuccessful) {
                 val launches = response.body()
                 Log.d("API_RESPONSE", "Données reçues : $launches")

@@ -5,17 +5,22 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.cosmowatch.Launch
 import com.example.cosmowatch.LaunchCard
+import com.example.cosmowatch.LaunchesViewModel
 import com.example.cosmowatch.News
 
 
 @Composable
-fun HomeScreen(navController: NavController) {
+fun HomeScreen(navController: NavController, viewModel: LaunchesViewModel = viewModel()) {
+    val launches by viewModel.launches.observeAsState(emptyList())
     /*
     val launches = remember {
         listOf(
@@ -27,7 +32,7 @@ fun HomeScreen(navController: NavController) {
         )
     }
      */
-
+/*
     val news = remember {
         listOf(
             News(1, "Succès du premier vol habité de Starship", "2025-02-01","content","source","imageUrl"),
@@ -37,6 +42,8 @@ fun HomeScreen(navController: NavController) {
             News(5, "L'ESA sélectionne ses nouveaux astronautes", "2025-01-22", "content", "source", "imageUrl")
         )
     }
+
+ */
 
     LazyColumn(
         modifier = Modifier
@@ -50,7 +57,7 @@ fun HomeScreen(navController: NavController) {
                 modifier = Modifier.padding(bottom = 8.dp)
             )
         }
-/*
+
         items(launches) { launch ->
             LaunchCard(
                 launch = launch,
@@ -58,7 +65,7 @@ fun HomeScreen(navController: NavController) {
             )
         }
 
- */
+
 
         item {
             Text(
@@ -67,13 +74,15 @@ fun HomeScreen(navController: NavController) {
                 modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
             )
         }
-
+/*
         items(news) { news ->
             NewsCard(
                 news = news,
                 onClick = { navController.navigate("news_detail/${news.id}") }
             )
         }
+
+ */
     }
 }
 

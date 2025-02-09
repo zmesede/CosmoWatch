@@ -1,4 +1,4 @@
-import androidx.compose.material3.Card
+    import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -10,7 +10,11 @@ import androidx.compose.ui.unit.dp
 import com.example.cosmowatch.News
 
 @Composable
-fun NewsCard(news: News, onClick: () -> Unit) {
+fun NewsCard(news: News?, onClick: () -> Unit) {
+    if (news == null) {
+        Text("Erreur : News introuvable", modifier = Modifier.padding(16.dp))
+        return
+    }
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -25,11 +29,13 @@ fun NewsCard(news: News, onClick: () -> Unit) {
         Column(
             modifier = Modifier.padding(16.dp)
         ) {
-            Text(
-                text = news.title,
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
+            news.title?.let {
+                Text(
+                    text = it,
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = "${news.date} - ${news.source}",

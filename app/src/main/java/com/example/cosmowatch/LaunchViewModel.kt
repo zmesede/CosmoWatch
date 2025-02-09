@@ -6,6 +6,9 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class LaunchesViewModel : ViewModel() {
     private val _launches = MutableLiveData<List<Launch>>()
@@ -20,6 +23,7 @@ class LaunchesViewModel : ViewModel() {
     private var lastApiCallTime = 0L
 
     private fun loadLaunchesFromApi() {
+        val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
         val currentTime = System.currentTimeMillis()
         if (currentTime - lastApiCallTime < 3600000) { // 🔹 1 heure d'intervalle
             Log.d("API_LIMIT", "Trop de requêtes, on attend.")
@@ -29,10 +33,10 @@ class LaunchesViewModel : ViewModel() {
         lastApiCallTime = currentTime
         viewModelScope.launch {
             try {
-                val response = apiService.getLaunches()
+                val response = apiService.getLaunches("2025-02-10", "net", 4)
                 if (response.isSuccessful) {
                     val data = response.body()
-                    Log.d("API_RESPONSE", "Réponse API : $data") // ✅ Ajoute ce log
+                    Log.d("API_RESPONSE", "Réponse API : $data")
                     _launches.value = data?.results ?: emptyList()
                 } else {
                     Log.e("API_ERROR", "Erreur API: ${response.errorBody()?.string()}")
