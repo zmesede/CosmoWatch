@@ -14,7 +14,7 @@ interface ApiService {
 
     @GET("events/")
     suspend fun getNews(
-        @Query("ordering") order: String = "-date", // 🔹 Trie par date décroissante
+        @Query("ordering") order: String = "date", // 🔹 Trie par date décroissante
         @Query("limit") limit: Int = 12 // 🔹 Récupère 10 événements maximum
     ): Response<NewsResponse>
 
