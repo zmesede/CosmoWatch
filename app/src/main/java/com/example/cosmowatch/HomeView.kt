@@ -68,10 +68,10 @@ fun HomeScreen(navController: NavController) {
             )
         }
 
-        items(news) { news ->
+        items(news, key = { it.id }) { newsItem ->
             NewsCard(
-                news = news,
-                onClick = { navController.navigate("news_detail/${news.id}") }
+                news = newsItem,
+                onClick = { navController.navigate("newsDetail/${newsItem.id}") }
             )
         }
     }
