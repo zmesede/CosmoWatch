@@ -16,6 +16,7 @@ import com.example.cosmowatch.News
 
 @Composable
 fun HomeScreen(navController: NavController) {
+    /*
     val launches = remember {
         listOf(
             Launch(1, "SpaceX Starlink 4-5", "2025-02-10", "SpaceX"),
@@ -25,6 +26,7 @@ fun HomeScreen(navController: NavController) {
             Launch(5, "Falcon Heavy USSF-52", "2025-03-01", "SpaceX")
         )
     }
+     */
 
     val news = remember {
         listOf(
@@ -48,13 +50,15 @@ fun HomeScreen(navController: NavController) {
                 modifier = Modifier.padding(bottom = 8.dp)
             )
         }
-
+/*
         items(launches) { launch ->
             LaunchCard(
                 launch = launch,
                 onClick = { navController.navigate("launch_detail/${launch.id}") }
             )
         }
+
+ */
 
         item {
             Text(

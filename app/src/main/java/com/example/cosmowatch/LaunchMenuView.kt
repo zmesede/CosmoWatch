@@ -1,4 +1,5 @@
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -6,44 +7,34 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.cosmowatch.Launch
 import com.example.cosmowatch.LaunchCard
+import com.example.cosmowatch.LaunchesViewModel
 
 @Composable
-fun LaunchesScreen(
-    navController: NavController) {
+fun LaunchesScreen(navController: NavController, viewModel: LaunchesViewModel = viewModel()) {
+    val launches by viewModel.launches.observeAsState(emptyList())
     var searchQuery by remember { mutableStateOf("") }
-    var launches by remember {
-        mutableStateOf(
-            listOf(
-                Launch(1, "SpaceX Starlink 4-5", "2025-02-10", "SpaceX"),
-                Launch(2, "Ariane 6 Vol inaugural", "2025-02-15", "ESA"),
-                Launch(3, "Atlas V NROL-107", "2025-02-20", "ULA"),
-                Launch(4, "Soyuz MS-25", "2025-02-25", "Roscosmos"),
-                Launch(5, "Falcon Heavy USSF-52", "2025-03-01", "SpaceX")
-            )
-        )
-    }
 
     Column {
         TextField(
             value = searchQuery,
             onValueChange = { query ->
                 searchQuery = query
-                launches = launches.filter {
-                    it.name.contains(query, ignoreCase = true) ||
-                            it.agency.contains(query, ignoreCase = true)
-                }
+                viewModel.searchLaunches(query)
             },
             modifier = Modifier
                 .fillMaxWidth()
@@ -52,12 +43,20 @@ fun LaunchesScreen(
             leadingIcon = { Icon(Icons.Default.Search, "Search") }
         )
 
-        LazyColumn {
-            items(launches) { launch ->
-                LaunchCard(
-                    launch = launch,
-                    onClick = { navController.navigate("launchDetail/${launch.id}") }
-                )
+        if (launches.isEmpty()) {
+            Text(
+                text = "Aucun lancement trouvé",
+                modifier = Modifier.fillMaxSize(),
+                style = androidx.compose.material.MaterialTheme.typography.h6
+            )
+        } else {
+            LazyColumn {
+                items(launches) { launch ->
+                    LaunchCard(
+                        launch = launch,
+                        onClick = { navController.navigate("launchDetail/${launch.id}") }
+                    )
+                }
             }
         }
     }
