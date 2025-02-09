@@ -89,10 +89,13 @@ fun NavigationApp(
             composable("newsList") {
                 NewsMenuView(navController = navController)
             }
+            /*
             composable("newsDetail/{newsId}") { backStackEntry ->
                 val newsId = backStackEntry.arguments?.getString("newsId")?.toInt() ?: 0
                 NewsDetailView(newsId = newsId, navController = navController)
             }
+
+             */
             composable("settings") {
                 SettingsScreen(isDarkTheme = isDarkTheme, onThemeToggle = onThemeUpdated)
             }

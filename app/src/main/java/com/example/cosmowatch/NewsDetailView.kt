@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
-
+/*
 @Composable
 fun NewsDetailView(
     newsId: Int,
@@ -98,3 +98,5 @@ fun NewsDetailView(
         )
     }
 }
+
+ */
