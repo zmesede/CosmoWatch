@@ -61,13 +61,23 @@ fun HomeScreen(navController: NavController, launchesViewModel: LaunchesViewMode
                 modifier = Modifier.padding(bottom = 8.dp)
             )
         }
-
-            items(launches) { launch ->
-                LaunchCard(
-                    launch = launch,
-                    onClick = { navController.navigate("launch_detail/${launch.id}") }
+        if (launches.isEmpty()) {
+            item {
+                Text(
+                    text = "Chargement des lancements...",
+                    modifier = Modifier.padding(16.dp),
+                    style = MaterialTheme.typography.bodyMedium
                 )
             }
+        } else {
+            items(launches) { launches ->
+                LaunchCard(
+                    launch = launches,
+                    onClick = { navController.navigate("launchDetail/${launches.id}") }
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+            }
+        }
 
 
 
