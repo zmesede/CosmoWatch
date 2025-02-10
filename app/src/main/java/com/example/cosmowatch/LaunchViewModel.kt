@@ -13,6 +13,7 @@ import java.util.Locale
 class LaunchesViewModel : ViewModel() {
     private val _launches = MutableLiveData<List<Launch>>()
     val launches: LiveData<List<Launch>> = _launches
+    private var lastLoadedLaunches: List<Launch> = emptyList() // 🔹 Garde la liste d'origine
 
     private val apiService: ApiService = RetrofitInstance.api
 
@@ -37,7 +38,8 @@ class LaunchesViewModel : ViewModel() {
                 if (response.isSuccessful) {
                     val data = response.body()
                     Log.d("API_RESPONSE", "Réponse API : $data")
-                    _launches.value = data?.results ?: emptyList()
+                   lastLoadedLaunches = data?.results ?: emptyList()
+                    _launches.value = lastLoadedLaunches
                 } else {
                     Log.e("API_ERROR", "Erreur API: ${response.errorBody()?.string()}")
                 }
@@ -49,9 +51,9 @@ class LaunchesViewModel : ViewModel() {
 
     fun searchLaunches(query: String?) {
         if (query.isNullOrEmpty()) {
-            loadLaunchesFromApi()
+            _launches.value = lastLoadedLaunches // 🔹 Remet la liste d'origine
         } else {
-            _launches.value = _launches.value?.filter {
+            _launches.value = lastLoadedLaunches.filter {
                 it.name.contains(query, ignoreCase = true) ||
                         it.launchServiceProvider.name.contains(query, ignoreCase = true)
             }
