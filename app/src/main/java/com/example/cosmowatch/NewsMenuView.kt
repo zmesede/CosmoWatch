@@ -68,7 +68,7 @@ fun NewsScreen(navController: NavController) {
         items(news, key = { it.id }) { newsItem ->
             NewsCard(
                 news = newsItem,
-                onClick = { navController.navigate("newsDetail/${newsItem.id}") }
+                onClick = { navController.navigate("NewsDetailScreen/${newsItem.id}") }
             )
             Spacer(modifier = Modifier.height(8.dp))
         }
