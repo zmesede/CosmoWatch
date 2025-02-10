@@ -2,6 +2,7 @@ package com.example.cosmowatch
 
 import retrofit2.Response
 import retrofit2.http.GET
+import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface ApiService {
@@ -18,5 +19,8 @@ interface ApiService {
         @Query("date__lte") maxDate: String = "2025-02-11",
         @Query("limit") limit: Int = 8
     ): Response<NewsResponse>
+
+    @GET("launches/{id}/")
+    suspend fun getLaunchDetails(@Path("id") launchId: String?): Response<Launch>
 
 }
