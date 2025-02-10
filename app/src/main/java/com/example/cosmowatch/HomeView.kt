@@ -1,4 +1,6 @@
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -16,11 +18,13 @@ import com.example.cosmowatch.Launch
 import com.example.cosmowatch.LaunchCard
 import com.example.cosmowatch.LaunchesViewModel
 import com.example.cosmowatch.News
+import com.example.cosmowatch.NewsViewModel
 
 
 @Composable
-fun HomeScreen(navController: NavController, viewModel: LaunchesViewModel = viewModel()) {
-    val launches by viewModel.launches.observeAsState(emptyList())
+fun HomeScreen(navController: NavController, launchesViewModel: LaunchesViewModel = viewModel(), NewsViewModel: NewsViewModel = viewModel()) {
+    val launches by launchesViewModel.launches.observeAsState(emptyList())
+    val news by NewsViewModel.news.observeAsState(emptyList())
     /*
     val launches = remember {
         listOf(
@@ -74,14 +78,22 @@ fun HomeScreen(navController: NavController, viewModel: LaunchesViewModel = view
                 modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
             )
         }
-    }
-}
-/*
-        items(news) { news ->
-            NewsCard(
-                news = news,
-                onClick = { navController.navigate("news_detail/${news.id}") }
-            )
+        if (news.isEmpty()) {
+            item {
+                Text(
+                    text = "Chargement des actualités...",
+                    modifier = Modifier.padding(16.dp),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+        } else {
+            items(news) { news ->
+                NewsCard(
+                    news = news,
+                    onClick = { navController.navigate("newsDetail/${news.id}") }
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+            }
         }
     }
-}*/
+}
