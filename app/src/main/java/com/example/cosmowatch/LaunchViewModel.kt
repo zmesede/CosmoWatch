@@ -13,7 +13,7 @@ import java.util.Locale
 class LaunchesViewModel : ViewModel() {
     private val _launches = MutableLiveData<List<Launch>>()
     val launches: LiveData<List<Launch>> = _launches
-    private var lastLoadedLaunches: List<Launch> = emptyList() // 🔹 Garde la liste d'origine
+    private var lastLoadedLaunches: List<Launch> = emptyList()
 
     private val apiService: ApiService = RetrofitInstance.api
 
@@ -51,7 +51,7 @@ class LaunchesViewModel : ViewModel() {
 
     fun searchLaunches(query: String?) {
         if (query.isNullOrEmpty()) {
-            _launches.value = lastLoadedLaunches // 🔹 Remet la liste d'origine
+            _launches.value = lastLoadedLaunches
         } else {
             _launches.value = lastLoadedLaunches.filter {
                 it.name.contains(query, ignoreCase = true) ||
