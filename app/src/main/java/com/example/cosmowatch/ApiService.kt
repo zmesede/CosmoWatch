@@ -23,4 +23,7 @@ interface ApiService {
     @GET("launches/{id}/")
     suspend fun getLaunchDetails(@Path("id") launchId: String?): Response<Launch>
 
+    @GET("news/{id}/")
+    suspend fun getNewsDetails(@Path("id") newsId: Int?): Response<News>
+
 }

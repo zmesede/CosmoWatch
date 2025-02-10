@@ -19,13 +19,14 @@ import com.example.cosmowatch.LaunchCard
 import com.example.cosmowatch.LaunchesViewModel
 import com.example.cosmowatch.News
 import com.example.cosmowatch.NewsViewModel
+import androidx.compose.runtime.*
 
 
 @Composable
 fun HomeScreen(navController: NavController, launchesViewModel: LaunchesViewModel = viewModel(), NewsViewModel: NewsViewModel = viewModel()) {
     val launches by launchesViewModel.launches.observeAsState(emptyList())
     val news by NewsViewModel.news.observeAsState(emptyList())
-    /*
+    /* valeurs statiques pour des tests hors api
     val launches = remember {
         listOf(
             Launch(1, "SpaceX Starlink 4-5", "2025-02-10", "SpaceX"),

@@ -46,7 +46,7 @@ fun LaunchesScreen(navController: NavController, viewModel: LaunchesViewModel = 
         if (launches.isEmpty()) {
             Text(
                 text = "Aucun lancement trouvé",
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.padding(start = 16.dp),
                 style = androidx.compose.material.MaterialTheme.typography.h6
             )
         } else {

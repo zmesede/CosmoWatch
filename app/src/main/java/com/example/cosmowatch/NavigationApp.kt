@@ -6,6 +6,10 @@ import androidx.compose.material.icons.filled.Settings
 import HomeScreen
 import LaunchesScreen
 import SettingsScreen
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.BottomNavigation
 import androidx.compose.material.BottomNavigationItem
@@ -19,6 +23,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -34,41 +39,55 @@ fun NavigationApp(
 
     Scaffold(
         bottomBar = {
-            BottomNavigation(
-                backgroundColor = Color(ContextCompat.getColor(LocalContext.current, R.color.navbackgroung))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(80.dp)
+                    .background(Color(ContextCompat.getColor(LocalContext.current,R.color.navbackground))) // Force la couleur de fond
             ) {
-                BottomNavigationItem(
-                    icon = { Icon(Icons.Default.Home, "Home") },
-                    label = { Text("Home") },
-                    selected = false,
-                    onClick = {
-                        navController.navigate("home")
-                    }
-                )
-                BottomNavigationItem(
-                    icon = { Icon(Icons.Default.RocketLaunch, "Launches") },
-                    label = { Text("Launch") },
-                    selected = false,
-                    onClick = {
-                        navController.navigate("launches")
-                    }
-                )
-                BottomNavigationItem(
-                    icon = { Icon(Icons.Default.AutoStories, "News") },
-                    label = { Text("News") },
-                    selected = false, //
-                    onClick = {
-                        navController.navigate("newsList")
-                    }
-                )
-                BottomNavigationItem(
-                    icon = { Icon(Icons.Default.Settings, "Settings") },
-                    label = { Text("Settings") },
-                    selected = false,
-                    onClick = {
-                        navController.navigate("settings")
-                    }
-                )
+                BottomNavigation(
+                    modifier = Modifier.height(80.dp),
+                    backgroundColor = Color(
+                        ContextCompat.getColor(
+                            LocalContext.current,
+                            R.color.navbackground
+                        )
+                    ),
+
+                    ) {
+                    BottomNavigationItem(
+                        icon = { Icon(Icons.Default.Home, "Home") },
+                        label = { Text("Home") },
+                        selected = false,
+                        onClick = {
+                            navController.navigate("home")
+                        }
+                    )
+                    BottomNavigationItem(
+                        icon = { Icon(Icons.Default.RocketLaunch, "Launches") },
+                        label = { Text("Launch") },
+                        selected = false,
+                        onClick = {
+                            navController.navigate("launches")
+                        }
+                    )
+                    BottomNavigationItem(
+                        icon = { Icon(Icons.Default.AutoStories, "News") },
+                        label = { Text("News") },
+                        selected = false, //
+                        onClick = {
+                            navController.navigate("newsList")
+                        }
+                    )
+                    BottomNavigationItem(
+                        icon = { Icon(Icons.Default.Settings, "Settings") },
+                        label = { Text("Settings") },
+                        selected = false,
+                        onClick = {
+                            navController.navigate("settings")
+                        }
+                    )
+                }
             }
         }
     ) { paddingValues ->
@@ -83,7 +102,7 @@ fun NavigationApp(
             composable("launchDetail/{launchId}") { backStackEntry ->
                 val launchId = backStackEntry.arguments?.getString("launchId")
                 if (launchId != null) {
-                    LaunchDetailView(launchId = launchId, navController = navController)
+                    LaunchDetailView(launchId = launchId)
                 } else {
                     Text("Erreur : Lancement introuvable")
                 }
@@ -92,13 +111,12 @@ fun NavigationApp(
             composable("newsList") {
                 NewsMenuView(navController = navController)
             }
-            /*
+
             composable("newsDetail/{newsId}") { backStackEntry ->
                 val newsId = backStackEntry.arguments?.getString("newsId")?.toInt() ?: 0
-                NewsDetailView(newsId = newsId, navController = navController)
+                NewsDetailView(newsId = newsId)
             }
 
-             */
             composable("settings") {
                 SettingsScreen(isDarkTheme = isDarkTheme, onThemeToggle = onThemeUpdated)
             }

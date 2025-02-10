@@ -71,9 +71,9 @@ dependencies {
     implementation(libs.android.network.library)
     implementation(libs.ktor.client.android)
     implementation (libs.material3)
-        implementation ("androidx.compose.material:material:1.4.0") // Dépendance pour Material 2
-        implementation ("androidx.compose.material3:material3:1.2.0") // Dépendance pour Material 3 (si tu veux l'utiliser)
-        implementation ("androidx.appcompat:appcompat:1.6.1") // Pour utiliser le thème MaterialComponents (Light / Dark / NoActionBar)
+    implementation ("androidx.compose.material:material:1.4.0") // Dépendance pour Material 2
+    implementation ("androidx.compose.material3:material3:1.2.0") // Dépendance pour Material 3 (si tu veux l'utiliser)
+    implementation ("androidx.appcompat:appcompat:1.6.1") // Pour utiliser le thème MaterialComponents (Light / Dark / NoActionBar)
     implementation ("com.squareup.retrofit2:retrofit:2.11.0")
     implementation ("com.squareup.retrofit2:converter-gson:2.11.0")
     implementation ("androidx.compose.ui:ui:1.5.0")

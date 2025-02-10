@@ -8,6 +8,8 @@ class NewsViewModel : ViewModel() {
     private val _news = MutableLiveData<List<News>>()
     val news: LiveData<List<News>> = _news
 
+    private val apiService: ApiService = RetrofitInstance.api
+
     init {
         loadNews()
     }
@@ -15,9 +17,11 @@ class NewsViewModel : ViewModel() {
     private fun loadNews() {
         viewModelScope.launch {
             try {
-                val response = RetrofitInstance.api.getNews()
+                val response = apiService.getNews()
                 if (response.isSuccessful) {
-                    _news.value = response.body()?.results ?: emptyList()
+                    val data = response.body()
+                    Log.d("API_RESPONSE", "Réponse API : $data")
+                    _news.value = data?.results ?: emptyList()
                 } else {
                     Log.e("API_ERROR", "Erreur API: ${response.errorBody()?.string()}")
                 }
@@ -27,3 +31,4 @@ class NewsViewModel : ViewModel() {
         }
     }
 }
+

@@ -32,9 +32,16 @@ fun NewsCard(news: News?, onClick: () -> Unit) {
                 style = MaterialTheme.typography.headlineMedium
             )
             Spacer(modifier = Modifier.height(4.dp))
+
+
             Text(
-                text = "${news.date} - ${news.description}",
+                text = "${news.date}",
                 style = MaterialTheme.typography.bodyMedium,
+            )
+
+            Text(
+                text = "'${news.description}'".take(50) + "...",
+                style = MaterialTheme.typography.bodyLarge
             )
         }
     }
