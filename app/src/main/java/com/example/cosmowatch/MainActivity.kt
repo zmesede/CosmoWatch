@@ -3,6 +3,7 @@ package com.example.cosmowatch
 import androidx.activity.compose.setContent
 import com.example.cosmowatch.ui.theme.CosmoWatchTheme
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -11,10 +12,20 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
 
 class MainActivity : ComponentActivity() {
     private var isLoading by mutableStateOf(true)
     private var isDarkTheme by mutableStateOf(false)
+
+    // Instance Retrofit
+    private val retrofit: Retrofit = Retrofit.Builder()
+        .baseUrl("https://ll.thespacedevs.com/2.3.0/")
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
+
+    private val apiService: ApiService = retrofit.create(ApiService::class.java)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Splash screen (compatible with Android 12+)
@@ -22,13 +33,16 @@ class MainActivity : ComponentActivity() {
 
         super.onCreate(savedInstanceState)
 
+        isDarkTheme = loadThemePreference()
+
         // Keep splash screen visible during loading
-        //splashScreen.setKeepOnScreenCondition { isLoading }
+        splashScreen.setKeepOnScreenCondition { isLoading }
 
         // Simulate initial app loading
         lifecycleScope.launch {
+            fetchDataFromApi() // Appelle l'API
             // Simulated loading task (replace with actual app initialization)
-            delay(1000) // 2 seconds splash screen
+            delay(1000) // 1 seconds splash screen
             isLoading = false
         }
 
@@ -40,12 +54,24 @@ class MainActivity : ComponentActivity() {
                     onThemeUpdated = { newTheme ->
                         // Update theme state
                         isDarkTheme = newTheme
-
-                        // Optional: Persist theme preference
                         saveThemePreference(newTheme)
                     }
                 )
             }
+        }
+    }
+
+    private suspend fun fetchDataFromApi() {
+        try {
+            val response = apiService.getLaunches("2025-02-10","net", 4)
+            if (response.isSuccessful) {
+                val launches = response.body()
+                Log.d("API_RESPONSE", "Données reçues : $launches")
+            } else {
+                Log.e("API_ERROR", "Erreur API: ${response.errorBody()?.string()}")
+            }
+        } catch (e: Exception) {
+            Log.e("API_ERROR", "Exception: ${e.message}")
         }
     }
 

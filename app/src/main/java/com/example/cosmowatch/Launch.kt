@@ -1,8 +1,10 @@
 package com.example.cosmowatch
 
+import com.google.gson.annotations.SerializedName
+
 data class Launch(
-    val id: Int,
+    val id: String,
     val name: String,
-    val date: String,
-    val agency: String
+    val net: String,
+    @SerializedName("launch_service_provider") val launchServiceProvider: LaunchServiceProvider
 )
