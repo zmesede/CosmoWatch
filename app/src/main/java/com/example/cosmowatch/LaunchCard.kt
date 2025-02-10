@@ -34,7 +34,7 @@ fun LaunchCard(launch: Launch, onClick: () -> Unit) {
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "${launch.net} - ${launch.launchServiceProvider.name}",
+                text = "${launch.net} - ${launch.launchServiceProvider?.name}",
                 style = MaterialTheme.typography.bodyMedium,
             )
         }

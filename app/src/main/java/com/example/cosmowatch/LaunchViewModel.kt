@@ -26,8 +26,9 @@ class LaunchesViewModel : ViewModel() {
     private fun loadLaunchesFromApi() {
         val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
         val currentTime = System.currentTimeMillis()
-        if (currentTime - lastApiCallTime < 3600000) { // 🔹 1 heure d'intervalle
+        if (currentTime - lastApiCallTime < 100000) { // 🔹 1 heure d'intervalle
             Log.d("API_LIMIT", "Trop de requêtes, on attend.")
+            _launches.value = getStaticLaunches()
             return
         }
 
@@ -39,12 +40,15 @@ class LaunchesViewModel : ViewModel() {
                     val data = response.body()
                     Log.d("API_RESPONSE", "Réponse API : $data")
                    lastLoadedLaunches = data?.results ?: emptyList()
-                    _launches.value = lastLoadedLaunches
+                    _launches.postValue(getStaticLaunches())
                 } else {
                     Log.e("API_ERROR", "Erreur API: ${response.errorBody()?.string()}")
+                    _launches.postValue(getStaticLaunches()) // ⬅️ Chargement des données statiques en cas d'exception
                 }
             } catch (e: Exception) {
                 Log.e("API_ERROR", "Exception: ${e.message}")
+                _launches.postValue(getStaticLaunches()) // ⬅️ Chargement des données statiques en cas d'exception
+
             }
         }
     }
@@ -55,8 +59,17 @@ class LaunchesViewModel : ViewModel() {
         } else {
             _launches.value = lastLoadedLaunches.filter {
                 it.name.contains(query, ignoreCase = true) ||
-                        it.launchServiceProvider.name.contains(query, ignoreCase = true)
+                        (it.launchServiceProvider?.name?.contains(query, ignoreCase = true)
+                            ?: null) == true
             }
         }
+    }
+    private fun getStaticLaunches(): List<Launch> {
+        return listOf(
+            Launch(1.toString(), "Mission Demo 1", "2025-03-10", null, "Static Image URL"),
+            Launch(2.toString(), "Falcon Heavy Test", "2025-04-22", null, "Static Image URL") ,
+            Launch(3.toString(), "Artemis II", "2025-06-15", null, "https://via.placeholder.com/150"),
+            Launch(4.toString(), "Starship Orbital Flight", "2025-07-01", null, "https://via.placeholder.com/150")
+        )
     }
 }

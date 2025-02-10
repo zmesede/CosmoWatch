@@ -44,6 +44,7 @@ fun LaunchesScreen(navController: NavController, viewModel: LaunchesViewModel = 
             }
     ) {
         Column {
+
             TextField(
                 value = searchQuery,
                 onValueChange = { query ->
