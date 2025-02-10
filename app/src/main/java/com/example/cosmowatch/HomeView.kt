@@ -62,38 +62,38 @@ fun HomeScreen(navController: NavController, launchesViewModel: LaunchesViewMode
             )
         }
 
-        items(launches) { launch ->
-            LaunchCard(
-                launch = launch,
-                onClick = { navController.navigate("launch_detail/${launch.id}") }
-            )
-        }
-
-
-
-        item {
-            Text(
-                text = "Dernières actualités",
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
-            )
-        }
-        if (news.isEmpty()) {
-            item {
-                Text(
-                    text = "Chargement des actualités...",
-                    modifier = Modifier.padding(16.dp),
-                    style = MaterialTheme.typography.bodyMedium
+            items(launches) { launch ->
+                LaunchCard(
+                    launch = launch,
+                    onClick = { navController.navigate("launch_detail/${launch.id}") }
                 )
             }
-        } else {
-            items(news) { news ->
-                NewsCard(
-                    news = news,
-                    onClick = { navController.navigate("newsDetail/${news.id}") }
+
+
+
+            item {
+                Text(
+                    text = "Dernières actualités",
+                    style = MaterialTheme.typography.headlineMedium,
+                    modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+            }
+            if (news.isEmpty()) {
+                item {
+                    Text(
+                        text = "Chargement des actualités...",
+                        modifier = Modifier.padding(16.dp),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            } else {
+                items(news) { news ->
+                    NewsCard(
+                        news = news,
+                        onClick = { navController.navigate("newsDetail/${news.id}") }
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
             }
         }
     }
-}
