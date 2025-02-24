@@ -6,5 +6,6 @@ data class Launch(
     val id: String,
     val name: String,
     val net: String,
-    @SerializedName("launch_service_provider") val launchServiceProvider: LaunchServiceProvider
+    @SerializedName("launch_service_provider") val launchServiceProvider: LaunchServiceProvider?,
+    val imageUrl: String
 )
