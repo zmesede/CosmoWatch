@@ -1,7 +1,8 @@
-package com.example.cosmowatch
+package com.example.cosmowatch.Launch
 
 import android.util.Log
 import androidx.lifecycle.*
+import com.example.cosmowatch.RetrofitInstance
 import kotlinx.coroutines.launch
 
 class LaunchDetailViewModel : ViewModel() {

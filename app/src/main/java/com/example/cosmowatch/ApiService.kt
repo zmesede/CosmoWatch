@@ -1,5 +1,9 @@
 package com.example.cosmowatch
 
+import com.example.cosmowatch.Launch.Launch
+import com.example.cosmowatch.Launch.LaunchResponse
+import com.example.cosmowatch.News.News
+import com.example.cosmowatch.News.NewsResponse
 import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Path

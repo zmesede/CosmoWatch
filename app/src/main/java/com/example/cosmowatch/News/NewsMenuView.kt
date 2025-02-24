@@ -1,6 +1,5 @@
-package com.example.cosmowatch
+package com.example.cosmowatch.News
 
-import NewsCard
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height

@@ -9,17 +9,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
-import com.example.cosmowatch.Launch
-import com.example.cosmowatch.LaunchCard
-import com.example.cosmowatch.LaunchesViewModel
-import com.example.cosmowatch.News
-import com.example.cosmowatch.NewsViewModel
-import androidx.compose.runtime.*
+import com.example.cosmowatch.Launch.LaunchCard
+import com.example.cosmowatch.Launch.LaunchesViewModel
+import com.example.cosmowatch.News.NewsCard
+import com.example.cosmowatch.News.NewsViewModel
 
 
 @Composable

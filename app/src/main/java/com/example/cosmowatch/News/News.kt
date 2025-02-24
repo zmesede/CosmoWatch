@@ -1,4 +1,4 @@
-package com.example.cosmowatch
+package com.example.cosmowatch.News
 
 import com.google.gson.annotations.SerializedName
 

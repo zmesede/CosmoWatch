@@ -1,4 +1,4 @@
-package com.example.cosmowatch
+package com.example.cosmowatch.Launch
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column

@@ -1,3 +1,5 @@
+package com.example.cosmowatch.Launch
+
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,9 +26,6 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
-import com.example.cosmowatch.Launch
-import com.example.cosmowatch.LaunchCard
-import com.example.cosmowatch.LaunchesViewModel
 
 @Composable
 fun LaunchesScreen(navController: NavController, viewModel: LaunchesViewModel = viewModel()) {

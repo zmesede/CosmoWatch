@@ -1,7 +1,8 @@
-package com.example.cosmowatch
+package com.example.cosmowatch.News
 
 import android.util.Log
 import androidx.lifecycle.*
+import com.example.cosmowatch.RetrofitInstance
 import kotlinx.coroutines.launch
 import java.sql.Types.NULL
 

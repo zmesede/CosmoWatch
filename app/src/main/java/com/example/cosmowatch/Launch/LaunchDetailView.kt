@@ -1,4 +1,4 @@
-package com.example.cosmowatch
+package com.example.cosmowatch.Launch
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -23,7 +23,7 @@ fun LaunchDetailView(
     launchId : String,
     viewModel: LaunchDetailViewModel = viewModel(),
 
-) {
+    ) {
     val launch by viewModel.launch.observeAsState()
 
 

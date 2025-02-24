@@ -4,7 +4,7 @@ import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.RocketLaunch
 import androidx.compose.material.icons.filled.Settings
 import HomeScreen
-import LaunchesScreen
+import com.example.cosmowatch.Launch.LaunchesScreen
 import SettingsScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -28,6 +28,9 @@ import androidx.core.content.ContextCompat
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.cosmowatch.Launch.LaunchDetailView
+import com.example.cosmowatch.News.NewsDetailView
+import com.example.cosmowatch.News.NewsMenuView
 
 @Composable
 fun NavigationApp(
